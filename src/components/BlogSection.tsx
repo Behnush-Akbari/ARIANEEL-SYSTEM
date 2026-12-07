@@ -1,15 +1,9 @@
 "use client";
 
 import React, { useEffect, useState, useCallback } from "react";
-import { Calendar, Clock, ArrowLeft, ArrowRight, X, RefreshCw } from "lucide-react";
+import { Calendar, Clock, ArrowLeft, ArrowRight, X } from "lucide-react";
 import { useApp } from "@/context/AppContext";
 import { TRANSLATIONS, LocalizedBlogPost } from "@/data/translations";
-
-const UPDATE_BADGE: Record<string, string> = {
-  fa: "به‌روزرسانی خودکار هر ۲ ساعت",
-  en: "Auto-updated every 2h",
-  de: "Alle 2 Std. aktualisiert",
-};
 
 export default function BlogSection() {
   const { lang } = useApp();
@@ -46,15 +40,9 @@ export default function BlogSection() {
         {/* Section Header */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div className="space-y-2">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-block px-4 py-1 rounded-full bg-white/[0.05] border border-white/10 text-xs font-medium text-[#e2c785]">
-                {t.blog.badge}
-              </span>
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/25 text-[11px] font-medium text-cyan-400">
-                <RefreshCw className="w-3 h-3" />
-                <span>{UPDATE_BADGE[lang]}</span>
-              </span>
-            </div>
+            <span className="inline-block px-4 py-1 rounded-full bg-white/[0.05] border border-white/10 text-xs font-medium text-[#e2c785]">
+              {t.blog.badge}
+            </span>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-white">
               {t.blog.heading}
             </h2>
