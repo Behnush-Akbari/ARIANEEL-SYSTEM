@@ -8,14 +8,8 @@ import BlogSection from "@/components/BlogSection";
 import ServicesSection from "@/components/ServicesSection";
 import TeamSection from "@/components/TeamSection";
 import ContactHubSection from "@/components/ContactHubSection";
-
-const SECTION_IDS = [
-  { id: "hero", label: "خانه" },
-  { id: "blog", label: "وبلاگ" },
-  { id: "services", label: "خدمات" },
-  { id: "team", label: "تیم ما" },
-  { id: "contact", label: "تماس با ما" },
-];
+import { useApp } from "@/context/AppContext";
+import { TRANSLATIONS } from "@/data/translations";
 
 function SectionReveal({ children }: { children: React.ReactNode }) {
   return (
@@ -34,6 +28,16 @@ function SectionReveal({ children }: { children: React.ReactNode }) {
 export default function HomePage() {
   const [activeIndex, setActiveIndex] = useState(0);
   const containerRef = useRef<HTMLDivElement>(null);
+  const { lang } = useApp();
+  const t = TRANSLATIONS[lang];
+
+  const sectionIds = [
+    { id: "hero", label: t.nav.home },
+    { id: "blog", label: t.nav.blog },
+    { id: "services", label: t.nav.services },
+    { id: "team", label: t.nav.team },
+    { id: "contact", label: t.nav.contact },
+  ];
 
   const scrollToSection = useCallback((id: string) => {
     const el = document.getElementById(id);
@@ -42,14 +46,13 @@ export default function HomePage() {
     }
   }, []);
 
-  // Track active section with IntersectionObserver
   useEffect(() => {
     const container = containerRef.current;
     if (!container) return;
 
-    const sections = SECTION_IDS.map((s) =>
-      document.getElementById(s.id)
-    ).filter(Boolean) as HTMLElement[];
+    const sections = ["hero", "blog", "services", "team", "contact"]
+      .map((id) => document.getElementById(id))
+      .filter(Boolean) as HTMLElement[];
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -77,8 +80,12 @@ export default function HomePage() {
       <Navbar onNavigate={scrollToSection} />
 
       {/* Side Section Indicator Dots (Desktop) */}
-      <div className="hidden lg:flex fixed left-5 top-1/2 -translate-y-1/2 z-30 flex-col items-center gap-3.5">
-        {SECTION_IDS.map((sec, idx) => {
+      <div
+        className={`hidden lg:flex fixed ${
+          lang === "fa" ? "left-5" : "right-5"
+        } top-1/2 -translate-y-1/2 z-30 flex-col items-center gap-3.5`}
+      >
+        {sectionIds.map((sec, idx) => {
           const isActive = activeIndex === idx;
           return (
             <button
@@ -95,7 +102,13 @@ export default function HomePage() {
                     : "w-2 h-2 bg-white/25 group-hover:bg-white/60"
                 }`}
               />
-              <span className="absolute left-7 px-2.5 py-1 rounded-full bg-[#0b0f17]/90 border border-white/10 text-[11px] text-slate-200 whitespace-nowrap opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all pointer-events-none">
+              <span
+                className={`absolute ${
+                  lang === "fa"
+                    ? "left-7 -translate-x-2 group-hover:translate-x-0"
+                    : "right-7 translate-x-2 group-hover:translate-x-0"
+                } px-2.5 py-1 rounded-full bg-[#0b0f17]/90 border border-white/10 text-[11px] text-slate-200 whitespace-nowrap opacity-0 group-hover:opacity-100 transition-all pointer-events-none`}
+              >
                 {sec.label}
               </span>
             </button>

@@ -10,6 +10,8 @@ import {
   Building2,
   Loader2,
 } from "lucide-react";
+import { useApp } from "@/context/AppContext";
+import { TRANSLATIONS } from "@/data/translations";
 
 export const REQUEST_CATEGORIES = [
   "معماری ساختمان",
@@ -30,6 +32,9 @@ export default function RequestForm({
   showCategorySelect = true,
   compact = false,
 }: RequestFormProps) {
+  const { lang } = useApp();
+  const t = TRANSLATIONS[lang];
+
   const [clientType, setClientType] = useState<"personal" | "company">(
     "personal"
   );
@@ -77,7 +82,7 @@ export default function RequestForm({
 
       const data = await res.json();
       if (!res.ok || !data.ok) {
-        setError(data.error || "خطایی رخ داد. لطفاً دوباره تلاش کنید.");
+        setError(data.error || "Error");
       } else {
         setResult({
           staffName: data.routedTo.staffName,
@@ -94,7 +99,7 @@ export default function RequestForm({
         setFile(null);
       }
     } catch {
-      setError("خطا در ارتباط با سرور. لطفاً دوباره تلاش کنید.");
+      setError("Network error");
     } finally {
       setLoading(false);
     }
@@ -104,25 +109,23 @@ export default function RequestForm({
     return (
       <div className="py-8 text-center space-y-3 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 p-6">
         <CheckCircle2 className="w-10 h-10 text-emerald-400 mx-auto" />
-        <h4 className="text-base font-bold text-emerald-300">
-          درخواست شما با موفقیت ثبت و ارسال شد!
+        <h4 className="text-base font-bold text-emerald-400">
+          {t.form.successTitle}
         </h4>
         <p className="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-md mx-auto">
-          درخواست شما در دسته‌بندی{" "}
+          {t.form.routedPrefix}{" "}
           <span className="text-white font-semibold">«{result.category}»</span>{" "}
-          ثبت و به{" "}
+          {t.form.routedMid}{" "}
           <span className="text-[#e2c785] font-semibold">
             {result.staffName}
-          </span>{" "}
-          ارجاع داده شد
+          </span>
           {result.emailSent ? (
             <>
               {" "}
-              و ایمیل اطلاع‌رسانی به{" "}
+              {t.form.routedEmailSent}{" "}
               <span dir="ltr" className="text-cyan-300">
                 {result.staffEmail}
-              </span>{" "}
-              ارسال گردید.
+              </span>
             </>
           ) : (
             "."
@@ -133,7 +136,7 @@ export default function RequestForm({
           onClick={() => setResult(null)}
           className="mt-2 px-5 py-2 rounded-full bg-white/10 text-xs text-white hover:bg-white/20 transition-colors cursor-pointer"
         >
-          ارسال درخواست جدید
+          {t.form.newRequest}
         </button>
       </div>
     );
@@ -141,10 +144,10 @@ export default function RequestForm({
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
-      {/* Client Type Toggle: Personal vs Company/Organization */}
+      {/* Client Type Toggle */}
       <div className="space-y-1.5">
         <label className="block text-xs font-medium text-slate-300">
-          نوع درخواست‌کننده
+          {t.form.clientTypeLabel}
         </label>
         <div className="grid grid-cols-2 gap-2.5">
           <button
@@ -157,7 +160,7 @@ export default function RequestForm({
             }`}
           >
             <User className="w-4 h-4" />
-            <span>پروژه شخصی</span>
+            <span>{t.form.personal}</span>
           </button>
           <button
             type="button"
@@ -169,7 +172,7 @@ export default function RequestForm({
             }`}
           >
             <Building2 className="w-4 h-4" />
-            <span>شرکت / سازمان</span>
+            <span>{t.form.company}</span>
           </button>
         </div>
       </div>
@@ -178,14 +181,14 @@ export default function RequestForm({
       {showCategorySelect && (
         <div className="space-y-1.5">
           <label className="block text-xs font-medium text-slate-300">
-            دسته‌بندی پروژه / موضوع
+            {t.form.categoryLabel}
           </label>
           <select
             value={category}
             onChange={(e) => setCategory(e.target.value)}
             className="w-full px-4 py-3 rounded-xl bg-[#0e1422] border border-white/10 text-sm text-white focus:outline-none focus:border-[#c5a059]"
           >
-            {REQUEST_CATEGORIES.map((cat) => (
+            {t.form.categories.map((cat) => (
               <option key={cat} value={cat} className="bg-[#0b0f17] text-white">
                 {cat}
               </option>
@@ -194,49 +197,49 @@ export default function RequestForm({
         </div>
       )}
 
-      {/* Company Fields (Only when Company / Organization is selected) */}
+      {/* Company Fields */}
       {clientType === "company" && (
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 p-3.5 rounded-2xl bg-cyan-500/[0.05] border border-cyan-500/20">
           <div className="space-y-1.5">
-            <label className="block text-xs font-medium text-cyan-200">
-              نام شرکت / سازمان *
+            <label className="block text-xs font-medium text-cyan-300">
+              {t.form.companyNameLabel}
             </label>
             <input
               type="text"
               required
-              placeholder="نام رسمی شرکت یا سازمان"
+              placeholder={t.form.companyNamePlaceholder}
               value={companyName}
               onChange={(e) => setCompanyName(e.target.value)}
               className="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-white/10 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-cyan-400"
             />
           </div>
           <div className="space-y-1.5">
-            <label className="block text-xs font-medium text-cyan-200">
-              شماره ثبت *
+            <label className="block text-xs font-medium text-cyan-300">
+              {t.form.regNumberLabel}
             </label>
             <input
               type="text"
               required
               dir="ltr"
-              placeholder="شماره ثبت شرکت"
+              placeholder={t.form.regNumberPlaceholder}
               value={registrationNumber}
               onChange={(e) => setRegistrationNumber(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-white/10 text-sm text-white placeholder:text-slate-500 text-right focus:outline-none focus:border-cyan-400"
+              className="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-white/10 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-cyan-400"
             />
           </div>
         </div>
       )}
 
-      {/* Name & Phone (Required) */}
+      {/* Name & Phone */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
         <div className="space-y-1.5">
           <label className="block text-xs font-medium text-slate-300">
-            نام و نام خانوادگی *
+            {t.form.nameLabel}
           </label>
           <input
             type="text"
             required
-            placeholder="نام و نام خانوادگی"
+            placeholder={t.form.namePlaceholder}
             value={name}
             onChange={(e) => setName(e.target.value)}
             className="w-full px-4 py-2.5 rounded-xl bg-white/[0.04] border border-white/10 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-[#c5a059]"
@@ -244,7 +247,7 @@ export default function RequestForm({
         </div>
         <div className="space-y-1.5">
           <label className="block text-xs font-medium text-slate-300">
-            شماره تماس *
+            {t.form.phoneLabel}
           </label>
           <input
             type="tel"
@@ -253,7 +256,7 @@ export default function RequestForm({
             placeholder="09363796401"
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
-            className="w-full px-4 py-2.5 rounded-xl bg-white/[0.04] border border-white/10 text-sm text-white placeholder:text-slate-500 text-right focus:outline-none focus:border-[#c5a059]"
+            className="w-full px-4 py-2.5 rounded-xl bg-white/[0.04] border border-white/10 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-[#c5a059]"
           />
         </div>
       </div>
@@ -261,7 +264,8 @@ export default function RequestForm({
       {/* Email (Optional) */}
       <div className="space-y-1.5">
         <label className="block text-xs font-medium text-slate-300">
-          ایمیل <span className="text-slate-500">(اختیاری)</span>
+          {t.form.emailLabel}{" "}
+          <span className="text-slate-500">{t.form.optional}</span>
         </label>
         <input
           type="email"
@@ -269,19 +273,19 @@ export default function RequestForm({
           placeholder="example@gmail.com"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          className="w-full px-4 py-2.5 rounded-xl bg-white/[0.04] border border-white/10 text-sm text-white placeholder:text-slate-500 text-right focus:outline-none focus:border-[#c5a059]"
+          className="w-full px-4 py-2.5 rounded-xl bg-white/[0.04] border border-white/10 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-[#c5a059]"
         />
       </div>
 
       {/* Description */}
       <div className="space-y-1.5">
         <label className="block text-xs font-medium text-slate-300">
-          توضیحات پروژه
+          {t.form.descLabel}
         </label>
         <textarea
           rows={compact ? 2 : 3}
           required
-          placeholder="توضیحات پروژه یا درخواست خود را بنویسید..."
+          placeholder={t.form.descPlaceholder}
           value={description}
           onChange={(e) => setDescription(e.target.value)}
           className="w-full px-4 py-2.5 rounded-xl bg-white/[0.04] border border-white/10 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-[#c5a059]"
@@ -291,7 +295,8 @@ export default function RequestForm({
       {/* Optional File Upload */}
       <div className="space-y-1.5">
         <label className="block text-xs font-medium text-slate-300">
-          آپلود فایل پروژه <span className="text-slate-500">(اختیاری)</span>
+          {t.form.fileLabel}{" "}
+          <span className="text-slate-500">{t.form.optional}</span>
         </label>
         {file ? (
           <div className="flex items-center justify-between px-4 py-2.5 rounded-xl bg-white/[0.05] border border-[#c5a059]/40 text-xs text-slate-200">
@@ -300,7 +305,7 @@ export default function RequestForm({
               type="button"
               onClick={() => setFile(null)}
               className="p-1 rounded-full hover:bg-white/10 text-slate-400 hover:text-white cursor-pointer"
-              aria-label="حذف فایل"
+              aria-label="Remove file"
             >
               <X className="w-4 h-4" />
             </button>
@@ -308,7 +313,7 @@ export default function RequestForm({
         ) : (
           <label className="flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-white/[0.03] border border-dashed border-white/20 hover:border-[#c5a059]/60 text-xs text-slate-400 hover:text-slate-200 transition-colors cursor-pointer">
             <Upload className="w-4 h-4 text-[#c5a059]" />
-            <span>انتخاب فایل (PDF، تصویر، نقشه یا فایل فشرده)</span>
+            <span>{t.form.fileHint}</span>
             <input
               type="file"
               className="hidden"
@@ -337,7 +342,7 @@ export default function RequestForm({
         ) : (
           <Send className="w-4 h-4" />
         )}
-        <span>{loading ? "در حال ارسال..." : "ارسال درخواست"}</span>
+        <span>{loading ? t.form.submitting : t.form.submit}</span>
       </button>
     </form>
   );

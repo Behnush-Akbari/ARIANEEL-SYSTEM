@@ -9,8 +9,9 @@ import {
   X,
   CheckCircle2,
 } from "lucide-react";
-import { SERVICES, ServiceItem } from "@/data/siteData";
 import RequestForm from "@/components/RequestForm";
+import { useApp } from "@/context/AppContext";
+import { TRANSLATIONS, LocalizedService } from "@/data/translations";
 
 const ICON_MAP = {
   Compass,
@@ -20,9 +21,10 @@ const ICON_MAP = {
 };
 
 export default function ServicesSection() {
-  const [selectedService, setSelectedService] = useState<ServiceItem | null>(
-    null
-  );
+  const [selectedService, setSelectedService] =
+    useState<LocalizedService | null>(null);
+  const { lang } = useApp();
+  const t = TRANSLATIONS[lang];
 
   return (
     <section
@@ -33,20 +35,17 @@ export default function ServicesSection() {
         {/* Section Header */}
         <div className="text-center max-w-2xl mx-auto space-y-3">
           <span className="inline-block px-4 py-1 rounded-full bg-white/[0.05] border border-white/10 text-xs font-medium text-cyan-400">
-            خدمات تخصصی
+            {t.services.badge}
           </span>
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white">
-            حوزه‌های فعالیت گروه توسعه آریانیل
+            {t.services.heading}
           </h2>
-          <p className="text-sm text-slate-400">
-            برای مشاهده جزئیات و ثبت درخواست در هر بخش، روی کارت مورد نظر کلیک
-            کنید.
-          </p>
+          <p className="text-sm text-slate-400">{t.services.subheading}</p>
         </div>
 
         {/* 4-Card Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {SERVICES.map((service) => {
+          {t.services.items.map((service) => {
             const Icon = ICON_MAP[service.iconName];
             const isBronze = service.accent === "bronze";
 
@@ -93,7 +92,7 @@ export default function ServicesSection() {
                       : "bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 group-hover:bg-cyan-400 group-hover:text-[#0b0f17]"
                   }`}
                 >
-                  ثبت درخواست
+                  {t.services.cta}
                 </button>
               </div>
             );
@@ -119,7 +118,7 @@ export default function ServicesSection() {
                 type="button"
                 onClick={() => setSelectedService(null)}
                 className="p-2 rounded-full text-slate-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
-                aria-label="بستن"
+                aria-label="Close"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -144,7 +143,11 @@ export default function ServicesSection() {
 
               <div className="pt-4 border-t border-white/10">
                 <RequestForm
-                  defaultCategory={selectedService.title}
+                  defaultCategory={
+                    TRANSLATIONS.fa.services.items.find(
+                      (item) => item.id === selectedService.id
+                    )?.title || selectedService.title
+                  }
                   showCategorySelect={false}
                   compact={true}
                 />

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Vazirmatn } from "next/font/google";
+import { AppProvider } from "@/context/AppContext";
 import "./globals.css";
 
 const vazirmatn = Vazirmatn({
@@ -171,7 +172,7 @@ export default function RootLayout({
         />
       </head>
       <body className="font-sans bg-[#0b0f17] text-slate-100 antialiased selection:bg-amber-500/30 selection:text-amber-200 overflow-x-hidden">
-        {children}
+        <AppProvider>{children}</AppProvider>
       </body>
     </html>
   );

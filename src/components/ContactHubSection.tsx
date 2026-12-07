@@ -4,8 +4,13 @@ import React from "react";
 import { Phone, Mail, MapPin } from "lucide-react";
 import BrandLogo from "@/components/BrandLogo";
 import RequestForm from "@/components/RequestForm";
+import { useApp } from "@/context/AppContext";
+import { TRANSLATIONS } from "@/data/translations";
 
 export default function ContactHubSection() {
+  const { lang } = useApp();
+  const t = TRANSLATIONS[lang];
+
   return (
     <section
       id="contact"
@@ -17,15 +22,12 @@ export default function ContactHubSection() {
           <div className="lg:col-span-5 space-y-6">
             <div className="space-y-2">
               <span className="inline-block px-4 py-1 rounded-full bg-white/[0.05] border border-white/10 text-xs font-medium text-[#e2c785]">
-                تماس با ما
+                {t.contact.badge}
               </span>
               <h2 className="text-2xl sm:text-3xl font-extrabold text-white">
-                راه‌های ارتباطی آریانیل
+                {t.contact.heading}
               </h2>
-              <p className="text-sm text-slate-400">
-                برای مشاوره و هماهنگی پروژه‌ها می‌توانید مستقیماً با ما در
-                تماس باشید.
-              </p>
+              <p className="text-sm text-slate-400">{t.contact.subheading}</p>
             </div>
 
             <div className="space-y-3.5">
@@ -38,7 +40,7 @@ export default function ContactHubSection() {
                 </div>
                 <div>
                   <span className="block text-xs text-slate-400">
-                    شماره تماس
+                    {t.contact.phoneLabel}
                   </span>
                   <span
                     dir="ltr"
@@ -57,7 +59,9 @@ export default function ContactHubSection() {
                   <Mail className="w-5 h-5" />
                 </div>
                 <div>
-                  <span className="block text-xs text-slate-400">ایمیل</span>
+                  <span className="block text-xs text-slate-400">
+                    {t.contact.emailLabel}
+                  </span>
                   <span
                     dir="ltr"
                     className="block text-sm sm:text-base font-bold text-white group-hover:text-cyan-300 transition-colors"
@@ -72,25 +76,26 @@ export default function ContactHubSection() {
                   <MapPin className="w-5 h-5" />
                 </div>
                 <div>
-                  <span className="block text-xs text-slate-400">آدرس</span>
+                  <span className="block text-xs text-slate-400">
+                    {t.contact.addressLabel}
+                  </span>
                   <span className="block text-base font-bold text-white">
-                    مشهد
+                    {t.contact.addressValue}
                   </span>
                 </div>
               </div>
             </div>
           </div>
 
-          {/* Open Request Form (فرم درخواست آزاد) */}
+          {/* Open Request Form */}
           <div className="lg:col-span-7">
             <div className="rounded-3xl p-6 sm:p-8 bg-[#111827]/80 border border-white/10 shadow-2xl">
               <div className="mb-6">
                 <h3 className="text-xl font-bold text-white">
-                  فرم درخواست آزاد
+                  {t.contact.formTitle}
                 </h3>
                 <p className="text-xs text-slate-400 mt-1">
-                  دسته‌بندی پروژه و نوع درخواست را انتخاب کنید تا به کارشناس
-                  مربوطه ارجاع شود.
+                  {t.contact.formSubtitle}
                 </p>
               </div>
 
@@ -100,12 +105,12 @@ export default function ContactHubSection() {
         </div>
 
         {/* Minimal Footer */}
-        <footer className="pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 text-center sm:text-right">
+        <footer className="pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 text-center sm:text-start">
           <div className="flex items-center gap-2.5">
             <BrandLogo size="sm" />
-            <span>© ۱۴۰۵ گروه توسعه آریانیل. تمامی حقوق محفوظ است.</span>
+            <span>{t.contact.copyright}</span>
           </div>
-          <span>مشهد، ایران</span>
+          <span>{t.contact.locationBadge}</span>
         </footer>
       </div>
     </section>

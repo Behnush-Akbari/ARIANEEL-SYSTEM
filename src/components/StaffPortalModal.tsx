@@ -14,6 +14,8 @@ import {
   Inbox,
 } from "lucide-react";
 import { REQUEST_CATEGORIES } from "@/components/RequestForm";
+import { useApp } from "@/context/AppContext";
+import { TRANSLATIONS } from "@/data/translations";
 
 interface StoredRequest {
   id: string;
@@ -53,6 +55,9 @@ export default function StaffPortalModal({
   open,
   onClose,
 }: StaffPortalModalProps) {
+  const { lang } = useApp();
+  const t = TRANSLATIONS[lang];
+
   const [currentStaff, setCurrentStaff] = useState<StaffAccount | null>(null);
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
@@ -60,7 +65,7 @@ export default function StaffPortalModal({
 
   const [requests, setRequests] = useState<StoredRequest[]>([]);
   const [loading, setLoading] = useState(false);
-  const [selectedCategory, setSelectedCategory] = useState<string>("همه");
+  const [selectedCategory, setSelectedCategory] = useState<string>("ALL");
 
   useEffect(() => {
     if (typeof window !== "undefined") {
@@ -105,7 +110,7 @@ export default function StaffPortalModal({
       setUsername("");
       setPassword("");
     } else {
-      setLoginError("نام کاربری یا رمز عبور اشتباه است.");
+      setLoginError(t.staff.loginError);
     }
   };
 
@@ -119,7 +124,7 @@ export default function StaffPortalModal({
   const isLoggedIn = Boolean(currentStaff);
 
   const filteredRequests =
-    selectedCategory === "همه"
+    selectedCategory === "ALL"
       ? requests
       : requests.filter((r) => r.category === selectedCategory);
 
@@ -143,13 +148,13 @@ export default function StaffPortalModal({
             <div>
               <h3 className="text-base font-bold text-white">
                 {currentStaff
-                  ? `خوش آمدید، ${currentStaff.fullName}`
-                  : "ورود پرسنل"}
+                  ? `${t.staff.welcomePrefix} ${currentStaff.fullName}`
+                  : t.staff.titleLogin}
               </h3>
               <p className="text-[11px] text-slate-400">
                 {currentStaff
-                  ? `${currentStaff.role} • پنل درخواست‌ها`
-                  : "گروه توسعه آریانیل"}
+                  ? `${currentStaff.role} • ${t.staff.titlePanel}`
+                  : t.staff.panelSub}
               </p>
             </div>
           </div>
@@ -159,17 +164,17 @@ export default function StaffPortalModal({
               <button
                 type="button"
                 onClick={handleLogout}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-rose-500/10 border border-rose-500/30 text-xs text-rose-300 hover:bg-rose-500/20 transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-rose-500/10 border border-rose-500/30 text-xs text-rose-400 hover:bg-rose-500/20 transition-colors cursor-pointer"
               >
                 <LogOut className="w-3.5 h-3.5" />
-                <span>خروج</span>
+                <span>{t.staff.logout}</span>
               </button>
             )}
             <button
               type="button"
               onClick={onClose}
               className="p-2 rounded-full text-slate-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
-              aria-label="بستن"
+              aria-label="Close"
             >
               <X className="w-5 h-5" />
             </button>
@@ -181,22 +186,22 @@ export default function StaffPortalModal({
           <form onSubmit={handleLogin} className="p-6 space-y-4">
             <div className="space-y-1.5">
               <label className="block text-xs font-medium text-slate-300">
-                نام کاربری
+                {t.staff.username}
               </label>
               <input
                 type="text"
                 required
                 dir="ltr"
-                placeholder="admin"
+                placeholder="3368"
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
-                className="w-full px-4 py-2.5 rounded-xl bg-white/[0.04] border border-white/10 text-sm text-white text-right placeholder:text-slate-500 focus:outline-none focus:border-[#c5a059]"
+                className="w-full px-4 py-2.5 rounded-xl bg-white/[0.04] border border-white/10 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-[#c5a059]"
               />
             </div>
 
             <div className="space-y-1.5">
               <label className="block text-xs font-medium text-slate-300">
-                رمز عبور
+                {t.staff.password}
               </label>
               <input
                 type="password"
@@ -205,7 +210,7 @@ export default function StaffPortalModal({
                 placeholder="••••••••"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="w-full px-4 py-2.5 rounded-xl bg-white/[0.04] border border-white/10 text-sm text-white text-right placeholder:text-slate-500 focus:outline-none focus:border-[#c5a059]"
+                className="w-full px-4 py-2.5 rounded-xl bg-white/[0.04] border border-white/10 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-[#c5a059]"
               />
             </div>
 
@@ -219,7 +224,7 @@ export default function StaffPortalModal({
               type="submit"
               className="w-full py-3 rounded-full bg-gradient-to-l from-[#e2c785] to-[#c5a059] text-[#0b0f17] text-sm font-bold hover:shadow-[0_0_20px_rgba(197,160,89,0.4)] transition-all cursor-pointer"
             >
-              ورود به پنل پرسنل
+              {t.staff.loginBtn}
             </button>
           </form>
         ) : (
@@ -228,11 +233,22 @@ export default function StaffPortalModal({
             <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-white/10">
               <div className="flex items-center gap-2 text-xs text-slate-300">
                 <Filter className="w-4 h-4 text-[#c5a059]" />
-                <span>فیلتر بر اساس دسته‌بندی خدمات:</span>
+                <span>{t.staff.filterLabel}</span>
               </div>
 
               <div className="flex flex-wrap items-center gap-2">
-                {["همه", ...REQUEST_CATEGORIES].map((cat) => (
+                <button
+                  type="button"
+                  onClick={() => setSelectedCategory("ALL")}
+                  className={`px-3 py-1.5 rounded-full text-xs font-medium border transition-all cursor-pointer ${
+                    selectedCategory === "ALL"
+                      ? "bg-[#c5a059] text-[#0b0f17] border-[#c5a059] font-bold"
+                      : "bg-white/[0.04] text-slate-300 border-white/10 hover:border-white/25"
+                  }`}
+                >
+                  {t.staff.all}
+                </button>
+                {REQUEST_CATEGORIES.map((cat) => (
                   <button
                     key={cat}
                     type="button"
@@ -252,14 +268,12 @@ export default function StaffPortalModal({
             {/* Requests List */}
             {loading ? (
               <div className="py-12 text-center text-sm text-slate-400">
-                در حال بارگذاری درخواست‌ها...
+                {t.staff.loading}
               </div>
             ) : filteredRequests.length === 0 ? (
               <div className="py-12 text-center space-y-2 text-slate-400">
                 <Inbox className="w-10 h-10 mx-auto opacity-50" />
-                <p className="text-sm">
-                  هنوز درخواستی در این دسته‌بندی ثبت نشده است.
-                </p>
+                <p className="text-sm">{t.staff.empty}</p>
               </div>
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -288,21 +302,25 @@ export default function StaffPortalModal({
                         {req.clientType === "company" ? (
                           <>
                             <Building2 className="w-3 h-3" />
-                            <span>سازمانی</span>
+                            <span>{t.staff.companyBadge}</span>
                           </>
                         ) : (
                           <>
                             <User className="w-3 h-3" />
-                            <span>شخصی</span>
+                            <span>{t.staff.personalBadge}</span>
                           </>
                         )}
                       </span>
                     </div>
 
                     {req.clientType === "company" && (
-                      <div className="text-[11px] text-cyan-200 bg-cyan-500/[0.06] border border-cyan-500/20 rounded-xl px-3 py-2 flex flex-wrap gap-3">
-                        <span>شرکت: {req.companyName}</span>
-                        <span>شماره ثبت: {req.registrationNumber}</span>
+                      <div className="text-[11px] text-cyan-300 bg-cyan-500/[0.06] border border-cyan-500/20 rounded-xl px-3 py-2 flex flex-wrap gap-3">
+                        <span>
+                          {t.staff.companyPrefix} {req.companyName}
+                        </span>
+                        <span>
+                          {t.staff.regPrefix} {req.registrationNumber}
+                        </span>
                       </div>
                     )}
 
@@ -325,9 +343,11 @@ export default function StaffPortalModal({
                       </div>
 
                       {req.attachmentName && (
-                        <div className="flex items-center gap-1.5 text-emerald-300">
+                        <div className="flex items-center gap-1.5 text-emerald-400">
                           <Paperclip className="w-3.5 h-3.5" />
-                          <span>فایل پیوست: {req.attachmentName}</span>
+                          <span>
+                            {t.staff.attachmentPrefix} {req.attachmentName}
+                          </span>
                         </div>
                       )}
                     </div>

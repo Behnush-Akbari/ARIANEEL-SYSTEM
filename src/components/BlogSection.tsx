@@ -1,11 +1,15 @@
 "use client";
 
 import React, { useState } from "react";
-import { Calendar, Clock, ArrowLeft, X } from "lucide-react";
-import { BLOG_POSTS, BlogPost } from "@/data/siteData";
+import { Calendar, Clock, ArrowLeft, ArrowRight, X } from "lucide-react";
+import { useApp } from "@/context/AppContext";
+import { TRANSLATIONS, LocalizedBlogPost } from "@/data/translations";
 
 export default function BlogSection() {
-  const [activePost, setActivePost] = useState<BlogPost | null>(null);
+  const [activePost, setActivePost] = useState<LocalizedBlogPost | null>(null);
+  const { lang } = useApp();
+  const t = TRANSLATIONS[lang];
+  const isRtl = lang === "fa";
 
   return (
     <section
@@ -17,21 +21,20 @@ export default function BlogSection() {
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div className="space-y-2">
             <span className="inline-block px-4 py-1 rounded-full bg-white/[0.05] border border-white/10 text-xs font-medium text-[#e2c785]">
-              وبلاگ‌های روزانه
+              {t.blog.badge}
             </span>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-white">
-              تازه‌ترین یادداشت‌ها و مقالات تخصصی
+              {t.blog.heading}
             </h2>
           </div>
           <p className="text-xs sm:text-sm text-slate-400 max-w-md">
-            تحلیل‌ها و تجربیات روز تیم آریانیل در حوزه‌های معماری، تاسیسات
-            مکانیکی، وب و توسعه کسب‌وکار.
+            {t.blog.subheading}
           </p>
         </div>
 
         {/* Blog Grid */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {BLOG_POSTS.map((post) => (
+          {t.blog.posts.map((post) => (
             <article
               key={post.id}
               onClick={() => setActivePost(post)}
@@ -71,8 +74,12 @@ export default function BlogSection() {
                     </span>
                   </div>
                   <span className="inline-flex items-center gap-1 text-slate-200 group-hover:text-cyan-300 transition-colors font-medium">
-                    مطالعه
-                    <ArrowLeft className="w-3.5 h-3.5 group-hover:-translate-x-1 transition-transform" />
+                    {t.blog.readMore}
+                    {isRtl ? (
+                      <ArrowLeft className="w-3.5 h-3.5 group-hover:-translate-x-1 transition-transform" />
+                    ) : (
+                      <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+                    )}
                   </span>
                 </div>
               </div>
@@ -102,7 +109,7 @@ export default function BlogSection() {
                 type="button"
                 onClick={() => setActivePost(null)}
                 className="absolute top-4 left-4 p-2 rounded-full bg-[#0b0f17]/80 text-white hover:bg-white/20 transition-colors cursor-pointer"
-                aria-label="بستن"
+                aria-label="Close"
               >
                 <X className="w-5 h-5" />
               </button>
