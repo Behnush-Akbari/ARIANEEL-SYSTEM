@@ -1,15 +1,41 @@
 "use client";
 
-import React, { useState } from "react";
-import { Calendar, Clock, ArrowLeft, ArrowRight, X } from "lucide-react";
+import React, { useEffect, useState, useCallback } from "react";
+import { Calendar, Clock, ArrowLeft, ArrowRight, X, RefreshCw } from "lucide-react";
 import { useApp } from "@/context/AppContext";
 import { TRANSLATIONS, LocalizedBlogPost } from "@/data/translations";
 
+const UPDATE_BADGE: Record<string, string> = {
+  fa: "به‌روزرسانی خودکار هر ۲ ساعت",
+  en: "Auto-updated every 2h",
+  de: "Alle 2 Std. aktualisiert",
+};
+
 export default function BlogSection() {
-  const [activePost, setActivePost] = useState<LocalizedBlogPost | null>(null);
   const { lang } = useApp();
   const t = TRANSLATIONS[lang];
   const isRtl = lang === "fa";
+
+  const [posts, setPosts] = useState<LocalizedBlogPost[]>(t.blog.posts);
+  const [activePost, setActivePost] = useState<LocalizedBlogPost | null>(null);
+
+  const fetchLatestBlog = useCallback(async () => {
+    try {
+      const res = await fetch(`/api/blog?lang=${lang}`, { cache: "no-store" });
+      const data = await res.json();
+      if (data.ok && Array.isArray(data.posts)) {
+        setPosts(data.posts);
+      }
+    } catch {
+      setPosts(t.blog.posts);
+    }
+  }, [lang, t.blog.posts]);
+
+  useEffect(() => {
+    fetchLatestBlog();
+    const interval = setInterval(fetchLatestBlog, 5 * 60 * 1000);
+    return () => clearInterval(interval);
+  }, [fetchLatestBlog]);
 
   return (
     <section
@@ -20,9 +46,15 @@ export default function BlogSection() {
         {/* Section Header */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div className="space-y-2">
-            <span className="inline-block px-4 py-1 rounded-full bg-white/[0.05] border border-white/10 text-xs font-medium text-[#e2c785]">
-              {t.blog.badge}
-            </span>
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="inline-block px-4 py-1 rounded-full bg-white/[0.05] border border-white/10 text-xs font-medium text-[#e2c785]">
+                {t.blog.badge}
+              </span>
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/25 text-[11px] font-medium text-cyan-400">
+                <RefreshCw className="w-3 h-3" />
+                <span>{UPDATE_BADGE[lang]}</span>
+              </span>
+            </div>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-white">
               {t.blog.heading}
             </h2>
@@ -34,7 +66,7 @@ export default function BlogSection() {
 
         {/* Blog Grid */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {t.blog.posts.map((post) => (
+          {posts.map((post) => (
             <article
               key={post.id}
               onClick={() => setActivePost(post)}

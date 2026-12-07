@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" fill="none">
+  <defs>
+    <linearGradient id="hbg1" x1="0" y1="0" x2="1200" y2="750" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0b0f17"/>
+      <stop offset="50%" stop-color="#11192c"/>
+      <stop offset="100%" stop-color="#090d16"/>
+    </linearGradient>
+    <linearGradient id="gold1" x1="200" y1="600" x2="950" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#b08d48"/>
+      <stop offset="50%" stop-color="#e2c785"/>
+      <stop offset="100%" stop-color="#c5a059"/>
+    </linearGradient>
+    <linearGradient id="cyan1" x1="300" y1="150" x2="900" y2="650" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#06b6d4" stop-opacity="0.15"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="750" fill="url(#hbg1)"/>
+  <g stroke="#1e293b" stroke-width="1">
+    <path d="M0 125 H1200 M0 250 H1200 M0 375 H1200 M0 500 H1200 M0 625 H1200"/>
+    <path d="M150 0 V750 M300 0 V750 M450 0 V750 M600 0 V750 M750 0 V750 M900 0 V750 M1050 0 V750"/>
+  </g>
+  <!-- Parametric Architectural Towers -->
+  <path d="M260 650 L360 220 L520 150 L520 650 Z" fill="#1e293b" fill-opacity="0.55" stroke="url(#gold1)" stroke-width="2.5"/>
+  <path d="M520 650 L520 150 L680 240 L680 650 Z" fill="#0f172a" fill-opacity="0.75" stroke="#334155" stroke-width="1.5"/>
+  <path d="M680 650 L740 310 L910 250 L960 650 Z" fill="#1e293b" fill-opacity="0.45" stroke="url(#cyan1)" stroke-width="2.5"/>
+  <!-- Digital Twin Wireframe Overlays -->
+  <path d="M360 220 L680 240 M335 320 L680 330 M310 420 L680 430 M285 520 L680 530" stroke="#22d3ee" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="6 6"/>
+  <circle cx="520" cy="150" r="7" fill="#e2c785"/>
+  <circle cx="740" cy="310" r="7" fill="#22d3ee"/>
+  <circle cx="910" cy="250" r="5" fill="#22d3ee"/>
+  <!-- Floating Telemetry HUD -->
+  <rect x="780" y="95" width="290" height="110" rx="16" fill="#0f172a" fill-opacity="0.85" stroke="#c5a059" stroke-opacity="0.45" stroke-width="1.5"/>
+  <rect x="805" y="122" width="110" height="8" rx="4" fill="#e2c785"/>
+  <rect x="805" y="146" width="220" height="6" rx="3" fill="#334155"/>
+  <rect x="805" y="164" width="160" height="6" rx="3" fill="#22d3ee" fill-opacity="0.6"/>
+</svg>

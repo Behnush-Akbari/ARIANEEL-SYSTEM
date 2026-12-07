@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" fill="none">
+  <defs>
+    <radialGradient id="glowC" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.22"/>
+      <stop offset="60%" stop-color="#c5a059" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#0b0f17" stop-opacity="1"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="750" fill="#0b0f17"/>
+  <rect width="1200" height="750" fill="url(#glowC)"/>
+  <!-- Concentric Architectural Compass & Smart Grid -->
+  <circle cx="600" cy="375" r="260" stroke="#c5a059" stroke-opacity="0.25" stroke-width="1.5" stroke-dasharray="8 8"/>
+  <circle cx="600" cy="375" r="185" stroke="#22d3ee" stroke-opacity="0.35" stroke-width="1.5"/>
+  <circle cx="600" cy="375" r="110" stroke="#e2c785" stroke-opacity="0.5" stroke-width="2"/>
+  <!-- Isometric Smart Pavilion -->
+  <path d="M600 180 L780 285 L600 390 L420 285 Z" fill="#1e293b" fill-opacity="0.7" stroke="#e2c785" stroke-width="2.5"/>
+  <path d="M420 285 L600 390 L600 545 L420 440 Z" fill="#0f172a" fill-opacity="0.85" stroke="#22d3ee" stroke-opacity="0.6" stroke-width="2"/>
+  <path d="M780 285 L600 390 L600 545 L780 440 Z" fill="#162033" fill-opacity="0.85" stroke="#c5a059" stroke-opacity="0.6" stroke-width="2"/>
+  <!-- Data Nodes -->
+  <circle cx="600" cy="180" r="8" fill="#e2c785"/>
+  <circle cx="780" cy="285" r="7" fill="#22d3ee"/>
+  <circle cx="420" cy="285" r="7" fill="#22d3ee"/>
+  <circle cx="600" cy="390" r="9" fill="#0b0f17" stroke="#e2c785" stroke-width="3"/>
+</svg>

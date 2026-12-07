@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { ArrowLeft, ArrowRight, Sparkles } from "lucide-react";
 import { useApp } from "@/context/AppContext";
 import { TRANSLATIONS } from "@/data/translations";
@@ -9,10 +9,33 @@ interface HeroBannerProps {
   onNavigate: (id: string) => void;
 }
 
+const HERO_SLIDES = [
+  {
+    src: "/images/hero-architectural.jpg",
+    label: "BIM & Digital Twin",
+  },
+  {
+    src: "/images/hero-digital-twin.svg",
+    label: "Parametric Architecture",
+  },
+  {
+    src: "/images/hero-smart-city.svg",
+    label: "Smart Systems & Web",
+  },
+];
+
 export default function HeroBlogSection({ onNavigate }: HeroBannerProps) {
   const { lang } = useApp();
   const t = TRANSLATIONS[lang];
   const isRtl = lang === "fa";
+  const [slideIdx, setSlideIdx] = useState(0);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setSlideIdx((prev) => (prev + 1) % HERO_SLIDES.length);
+    }, 5000);
+    return () => clearInterval(timer);
+  }, []);
 
   return (
     <section
@@ -69,15 +92,42 @@ export default function HeroBlogSection({ onNavigate }: HeroBannerProps) {
           </div>
         </div>
 
-        {/* Sleek Architectural Visual */}
+        {/* Sleek Rotating Architectural & Tech Visual Showcase */}
         <div className="lg:col-span-6">
           <div className="relative rounded-3xl overflow-hidden border border-white/10 shadow-2xl aspect-[16/10] bg-slate-900">
-            <img
-              src="/images/hero-architectural.jpg"
-              alt={t.brandName}
-              className="w-full h-full object-cover"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#0b0f17]/70 via-transparent to-transparent" />
+            {HERO_SLIDES.map((slide, idx) => (
+              <img
+                key={slide.src}
+                src={slide.src}
+                alt={`${t.brandName} - ${slide.label}`}
+                className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ${
+                  idx === slideIdx ? "opacity-100" : "opacity-0 pointer-events-none"
+                }`}
+              />
+            ))}
+            <div className="absolute inset-0 bg-gradient-to-t from-[#0b0f17]/75 via-transparent to-transparent" />
+
+            {/* Slide Label & Dots */}
+            <div className="absolute bottom-3.5 inset-x-4 flex items-center justify-between">
+              <span className="px-3 py-1 rounded-full bg-[#0b0f17]/75 backdrop-blur-md border border-white/10 text-[11px] font-medium text-[#e2c785]">
+                {HERO_SLIDES[slideIdx].label}
+              </span>
+              <div className="flex items-center gap-1.5">
+                {HERO_SLIDES.map((s, idx) => (
+                  <button
+                    key={s.src}
+                    type="button"
+                    onClick={() => setSlideIdx(idx)}
+                    aria-label={s.label}
+                    className={`h-1.5 rounded-full transition-all cursor-pointer ${
+                      idx === slideIdx
+                        ? "w-6 bg-[#e2c785]"
+                        : "w-1.5 bg-white/40 hover:bg-white/70"
+                    }`}
+                  />
+                ))}
+              </div>
+            </div>
           </div>
         </div>
       </div>
