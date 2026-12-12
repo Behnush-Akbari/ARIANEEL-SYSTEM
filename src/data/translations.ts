@@ -47,6 +47,7 @@ export interface TranslationBundle {
     blog: string;
     services: string;
     team: string;
+    careers: string;
     contact: string;
     staffLogin: string;
   };
@@ -87,6 +88,25 @@ export interface TranslationBundle {
       viewLinkedin: string;
     };
     members: LocalizedMember[];
+  };
+  careers: {
+    badge: string;
+    heading: string;
+    subheading: string;
+    tracks: string[];
+    formTitle: string;
+    formSubtitle: string;
+    positionLabel: string;
+    portfolioLabel: string;
+    portfolioPlaceholder: string;
+    resumeLabel: string;
+    resumeHint: string;
+    notesLabel: string;
+    notesPlaceholder: string;
+    submit: string;
+    successTitle: string;
+    successDesc: string;
+    newResume: string;
   };
   contact: {
     badge: string;
@@ -159,6 +179,7 @@ export const TRANSLATIONS: Record<Lang, TranslationBundle> = {
       blog: "وبلاگ",
       services: "خدمات",
       team: "تیم ما",
+      careers: "همکاری و استخدام",
       contact: "تماس با ما",
       staffLogin: "ورود پرسنل",
     },
@@ -303,8 +324,8 @@ export const TRANSLATIONS: Record<Lang, TranslationBundle> = {
         {
           id: "ceo",
           name: "محمد طهان",
-          role: "پروفایل مدیر عامل",
-          specialty: "مدیرعامل گروه توسعه آریانیل",
+          role: "CEO | مدیر عامل",
+          specialty: "مدیر عامل گروه توسعه آریانیل",
           bio: "هدایت استراتژیک پروژه‌های کلان مهندسی، مدیریت یکپارچه ساخت و توسعه زیرساخت‌های تحول دیجیتال.",
           avatar: "/images/team-ceo.svg",
           accent: "bronze",
@@ -316,9 +337,9 @@ export const TRANSLATIONS: Record<Lang, TranslationBundle> = {
         {
           id: "developer",
           name: "امیر طهان",
-          role: "پروفایل توسعه دهنده",
-          specialty: "توسعه‌دهنده ارشد فول‌استک (Next.js & Cloud)",
-          bio: "معماری نرم‌افزارهای وب مقیاس‌پذیر، طراحی سیستم‌های ابری و پیاده‌سازی رابط‌های کاربری مدرن.",
+          role: "CTO | مدیر ارشد تکنولوژی",
+          specialty: "مدیر ارشد تکنولوژی و توسعه‌دهنده فول‌استک",
+          bio: "معماری نرم‌افزارهای وب مقیاس‌پذیر، طراحی سیستم‌های ابری و راهبری فنی تحول دیجیتال.",
           avatar: "/images/team-dev.svg",
           accent: "cyan",
           contacts: {
@@ -332,9 +353,9 @@ export const TRANSLATIONS: Record<Lang, TranslationBundle> = {
         {
           id: "marketing",
           name: "بهنوش اکبری",
-          role: "پروفایل مارکتینگ و PM",
-          specialty: "مدیر مارکتینگ و مدیریت پروژه (Project Manager)",
-          bio: "برنامه‌ریزی و کنترل پروژه، طراحی کمپین‌های رشد، برندینگ دیجیتال و توسعه استراتژیک کسب‌وکار.",
+          role: "CPO | مدیر ارشد محصول",
+          specialty: "مدیر ارشد محصول و مارکتینگ (CPO)",
+          bio: "راهبری استراتژی محصول، برنامه‌ریزی و کنترل پروژه، برندینگ دیجیتال و توسعه کسب‌وکار.",
           avatar: "/images/team-marketing.svg",
           accent: "bronze",
           contacts: {
@@ -347,7 +368,7 @@ export const TRANSLATIONS: Record<Lang, TranslationBundle> = {
         {
           id: "architect",
           name: "افسانه طهان",
-          role: "پروفایل مهندس معمار",
+          role: "مهندس معمار",
           specialty: "مهندس معمار و طراح ارشد",
           bio: "طراحی معماری معاصر، مدل‌سازی اطلاعات ساختمان (BIM) و نظارت تخصصی بر پروژه‌های ساختمانی.",
           avatar: "/images/team-architect.svg",
@@ -357,7 +378,44 @@ export const TRANSLATIONS: Record<Lang, TranslationBundle> = {
             telegram: "*********",
           },
         },
+        {
+          id: "qc",
+          name: "احمد ابولزاده",
+          role: "مهندس ناظر (QC)",
+          specialty: "کنترل کیفیت و نظارت عالیه پروژه‌ها",
+          bio: "بازرسی فنی، کنترل کیفیت مصالح و اجرا، و اطمینان از انطباق کامل پروژه‌ها با استانداردهای مهندسی.",
+          avatar: "/images/team-qc.svg",
+          accent: "bronze",
+          contacts: {},
+        },
       ],
+    },
+    careers: {
+      badge: "همکاری و جذب استعداد",
+      heading: "به تیم تخصصی آریانیل بپیوندید",
+      subheading:
+        "اگر در حوزه‌های معماری، مهندسی مکانیک و QC، توسعه وب یا مارکتینگ و محصول متخصص هستید، رزومه خود را برای ما ارسال کنید.",
+      tracks: [
+        "معماری و مدل‌سازی BIM",
+        "مهندسی مکانیک، تاسیسات و نظارت (QC)",
+        "توسعه نرم‌افزار و وب (Next.js / React)",
+        "مارکتینگ، فروش و مدیریت محصول",
+      ],
+      formTitle: "فرم استخدام و ارسال رزومه",
+      formSubtitle:
+        "مشخصات و فایل رزومه خود را ارسال کنید تا تیم منابع انسانی و مدیریت آریانیل با شما تماس بگیرد.",
+      positionLabel: "حوزه تخصصی / موقعیت شغلی",
+      portfolioLabel: "لینک پورتفولیو، لینکدین یا گیت‌هاب",
+      portfolioPlaceholder: "https://...",
+      resumeLabel: "آپلود فایل رزومه (PDF یا Word)",
+      resumeHint: "انتخاب فایل رزومه (PDF, DOCX)",
+      notesLabel: "معرفی کوتاه و سوابق کاری",
+      notesPlaceholder: "خلاصه‌ای از تجربیات، مهارت‌ها و پروژه‌های قبلی خود بنویسید...",
+      submit: "ارسال رزومه",
+      successTitle: "رزومه شما با موفقیت ثبت شد!",
+      successDesc:
+        "سپاسگزاریم. رزومه شما توسط تیم مدیریت و منابع انسانی آریانیل بررسی خواهد شد.",
+      newResume: "ارسال رزومه جدید",
     },
     contact: {
       badge: "تماس با ما",
@@ -436,6 +494,7 @@ export const TRANSLATIONS: Record<Lang, TranslationBundle> = {
       blog: "Insights",
       services: "Services",
       team: "Team",
+      careers: "Careers",
       contact: "Contact",
       staffLogin: "Staff Portal",
     },
@@ -583,7 +642,7 @@ export const TRANSLATIONS: Record<Lang, TranslationBundle> = {
         {
           id: "ceo",
           name: "Mohammad Tahan",
-          role: "Chief Executive Officer",
+          role: "CEO | Chief Executive Officer",
           specialty: "CEO, Arianeel Development Group",
           bio: "Leading strategic engineering initiatives, integrated construction management, and digital transformation.",
           avatar: "/images/team-ceo.svg",
@@ -596,9 +655,9 @@ export const TRANSLATIONS: Record<Lang, TranslationBundle> = {
         {
           id: "developer",
           name: "Amir Tahan",
-          role: "Lead Developer",
-          specialty: "Senior Full-Stack Developer (Next.js & Cloud)",
-          bio: "Architecting scalable web platforms, cloud infrastructure, and modern user interfaces.",
+          role: "CTO | Chief Technology Officer",
+          specialty: "CTO & Senior Full-Stack Developer",
+          bio: "Architecting scalable web platforms, cloud infrastructure, and leading digital engineering.",
           avatar: "/images/team-dev.svg",
           accent: "cyan",
           contacts: {
@@ -612,9 +671,9 @@ export const TRANSLATIONS: Record<Lang, TranslationBundle> = {
         {
           id: "marketing",
           name: "Behnush Akbari",
-          role: "Marketing & PM",
-          specialty: "Marketing Director & Project Manager",
-          bio: "Project planning and control, growth campaigns, digital branding, and strategic business development.",
+          role: "CPO | Chief Product Officer",
+          specialty: "CPO & Marketing Director",
+          bio: "Leading product strategy, project planning and control, digital branding, and strategic growth.",
           avatar: "/images/team-marketing.svg",
           accent: "bronze",
           contacts: {
@@ -637,7 +696,44 @@ export const TRANSLATIONS: Record<Lang, TranslationBundle> = {
             telegram: "*********",
           },
         },
+        {
+          id: "qc",
+          name: "Ahmad Abolzadeh",
+          role: "QC Inspection Engineer",
+          specialty: "Quality Control & Site Supervision",
+          bio: "Technical inspection, material and execution quality control, and compliance with engineering standards.",
+          avatar: "/images/team-qc.svg",
+          accent: "bronze",
+          contacts: {},
+        },
       ],
+    },
+    careers: {
+      badge: "Careers & Talent",
+      heading: "Join the Arianeel Team",
+      subheading:
+        "If you specialize in architecture, mechanical/QC engineering, web development, or product & marketing, send us your resume.",
+      tracks: [
+        "Architecture & BIM Modeling",
+        "Mechanical, MEP & QC Supervision",
+        "Web & Software Development (Next.js / React)",
+        "Marketing, Growth & Product Management",
+      ],
+      formTitle: "Career Application & Resume Form",
+      formSubtitle:
+        "Submit your details and resume so our leadership and HR team can review your profile.",
+      positionLabel: "Area of Expertise / Position",
+      portfolioLabel: "Portfolio, LinkedIn or GitHub Link",
+      portfolioPlaceholder: "https://...",
+      resumeLabel: "Upload Resume (PDF or Word)",
+      resumeHint: "Choose resume file (PDF, DOCX)",
+      notesLabel: "Short Bio & Experience",
+      notesPlaceholder: "Summarize your experience, skills, and key projects...",
+      submit: "Submit Resume",
+      successTitle: "Your resume has been submitted!",
+      successDesc:
+        "Thank you. Our management and HR team will review your application shortly.",
+      newResume: "Submit Another Application",
     },
     contact: {
       badge: "Contact Us",
@@ -716,6 +812,7 @@ export const TRANSLATIONS: Record<Lang, TranslationBundle> = {
       blog: "Magazin",
       services: "Leistungen",
       team: "Team",
+      careers: "Karriere",
       contact: "Kontakt",
       staffLogin: "Mitarbeiter-Login",
     },
@@ -863,7 +960,7 @@ export const TRANSLATIONS: Record<Lang, TranslationBundle> = {
         {
           id: "ceo",
           name: "Mohammad Tahan",
-          role: "Geschäftsführer (CEO)",
+          role: "CEO | Geschäftsführer",
           specialty: "CEO der Arianeel Entwicklungsgruppe",
           bio: "Strategische Leitung großer Ingenieurprojekte, integriertes Baumanagement und digitale Transformation.",
           avatar: "/images/team-ceo.svg",
@@ -876,9 +973,9 @@ export const TRANSLATIONS: Record<Lang, TranslationBundle> = {
         {
           id: "developer",
           name: "Amir Tahan",
-          role: "Lead Developer",
-          specialty: "Senior Full-Stack-Entwickler (Next.js & Cloud)",
-          bio: "Architektur skalierbarer Webanwendungen, Cloud-Systeme und moderner Benutzeroberflächen.",
+          role: "CTO | Chief Technology Officer",
+          specialty: "CTO & Senior Full-Stack-Entwickler",
+          bio: "Architektur skalierbarer Webanwendungen, Cloud-Systeme und technische Gesamtleitung.",
           avatar: "/images/team-dev.svg",
           accent: "cyan",
           contacts: {
@@ -892,9 +989,9 @@ export const TRANSLATIONS: Record<Lang, TranslationBundle> = {
         {
           id: "marketing",
           name: "Behnush Akbari",
-          role: "Marketing & PM",
-          specialty: "Marketingleitung & Projektmanagement (PM)",
-          bio: "Projektplanung und -steuerung, Wachstumskampagnen, digitales Branding und Business Development.",
+          role: "CPO | Chief Product Officer",
+          specialty: "CPO & Marketingleitung",
+          bio: "Produktstrategie, Projektplanung und -steuerung, digitales Branding und Business Development.",
           avatar: "/images/team-marketing.svg",
           accent: "bronze",
           contacts: {
@@ -917,7 +1014,44 @@ export const TRANSLATIONS: Record<Lang, TranslationBundle> = {
             telegram: "*********",
           },
         },
+        {
+          id: "qc",
+          name: "Ahmad Abolzadeh",
+          role: "Prüfingenieur (QC)",
+          specialty: "Qualitätskontrolle & Bauüberwachung",
+          bio: "Technische Inspektion, Qualitätskontrolle von Materialien und Ausführung nach Ingenieurstandards.",
+          avatar: "/images/team-qc.svg",
+          accent: "bronze",
+          contacts: {},
+        },
       ],
+    },
+    careers: {
+      badge: "Karriere & Talente",
+      heading: "Werden Sie Teil von Arianeel",
+      subheading:
+        "Wenn Sie Spezialist in Architektur, Gebäudetechnik/QC, Webentwicklung oder Produktmanagement sind, senden Sie uns Ihren Lebenslauf.",
+      tracks: [
+        "Architektur & BIM-Modellierung",
+        "Gebäudetechnik, HLK & Qualitätskontrolle (QC)",
+        "Web- & Softwareentwicklung (Next.js / React)",
+        "Marketing, Wachstum & Produktmanagement",
+      ],
+      formTitle: "Bewerbungs- & Lebenslaufformular",
+      formSubtitle:
+        "Senden Sie Ihre Daten und Ihren Lebenslauf an unser Management- und HR-Team.",
+      positionLabel: "Fachbereich / Position",
+      portfolioLabel: "Portfolio-, LinkedIn- oder GitHub-Link",
+      portfolioPlaceholder: "https://...",
+      resumeLabel: "Lebenslauf hochladen (PDF oder Word)",
+      resumeHint: "Lebenslauf auswählen (PDF, DOCX)",
+      notesLabel: "Kurze Vorstellung & Erfahrung",
+      notesPlaceholder: "Fassen Sie Ihre Erfahrung, Fähigkeiten und Projekte zusammen...",
+      submit: "Bewerbung absenden",
+      successTitle: "Ihre Bewerbung wurde erfolgreich gesendet!",
+      successDesc:
+        "Vielen Dank. Unser Team wird Ihre Unterlagen in Kürze prüfen.",
+      newResume: "Weitere Bewerbung senden",
     },
     contact: {
       badge: "Kontakt",

@@ -28,6 +28,7 @@ export default function Navbar({ onNavigate }: NavbarProps) {
     { id: "blog", label: t.nav.blog },
     { id: "services", label: t.nav.services },
     { id: "team", label: t.nav.team },
+    { id: "careers", label: t.nav.careers },
     { id: "contact", label: t.nav.contact },
   ];
 

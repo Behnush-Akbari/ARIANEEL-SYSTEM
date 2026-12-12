@@ -55,6 +55,10 @@ export const CATEGORY_ROUTING: Record<
     staffName: "مدیریت گروه توسعه آریانیل",
     staffEmail: "eng.amirtahan@gmail.com",
   },
+  "استخدام و ارسال رزومه": {
+    staffName: "مدیریت و منابع انسانی آریانیل",
+    staffEmail: "eng.bhakbari@gmail.com",
+  },
 };
 
 export async function readRequests(): Promise<StoredRequest[]> {

@@ -19,6 +19,7 @@ export const REQUEST_CATEGORIES = [
   "طراحی و توسعه وب‌سایت",
   "توسعه کسب‌وکار",
   "انتقادات و پیشنهادات",
+  "استخدام و ارسال رزومه",
 ] as const;
 
 interface RequestFormProps {

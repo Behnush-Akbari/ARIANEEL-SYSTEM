@@ -39,8 +39,8 @@ export default function TeamSection() {
           <p className="text-sm text-slate-400">{t.team.subheading}</p>
         </div>
 
-        {/* 4 Circular Profile Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {/* 5 Circular Profile Cards */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-5">
           {t.team.members.map((member) => {
             const isBronze = member.accent === "bronze";
 
