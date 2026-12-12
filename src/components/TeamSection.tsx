@@ -65,7 +65,7 @@ export default function TeamSection() {
                     <img
                       src={member.avatar}
                       alt={member.name}
-                      className="w-full h-full rounded-full object-cover bg-slate-900"
+                      className="w-full h-full rounded-full object-cover object-top bg-slate-900"
                     />
                   </div>
 

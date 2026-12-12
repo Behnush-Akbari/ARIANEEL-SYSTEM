@@ -327,7 +327,7 @@ export const TRANSLATIONS: Record<Lang, TranslationBundle> = {
           role: "CEO | مدیر عامل",
           specialty: "مدیر عامل گروه توسعه آریانیل",
           bio: "هدایت استراتژیک پروژه‌های کلان مهندسی، مدیریت یکپارچه ساخت و توسعه زیرساخت‌های تحول دیجیتال.",
-          avatar: "/images/team-ceo.svg",
+          avatar: "/images/team-ceo.jpg",
           accent: "bronze",
           contacts: {
             phone: "09355698649",
@@ -645,7 +645,7 @@ export const TRANSLATIONS: Record<Lang, TranslationBundle> = {
           role: "CEO | Chief Executive Officer",
           specialty: "CEO, Arianeel Development Group",
           bio: "Leading strategic engineering initiatives, integrated construction management, and digital transformation.",
-          avatar: "/images/team-ceo.svg",
+          avatar: "/images/team-ceo.jpg",
           accent: "bronze",
           contacts: {
             phone: "09355698649",
@@ -963,7 +963,7 @@ export const TRANSLATIONS: Record<Lang, TranslationBundle> = {
           role: "CEO | Geschäftsführer",
           specialty: "CEO der Arianeel Entwicklungsgruppe",
           bio: "Strategische Leitung großer Ingenieurprojekte, integriertes Baumanagement und digitale Transformation.",
-          avatar: "/images/team-ceo.svg",
+          avatar: "/images/team-ceo.jpg",
           accent: "bronze",
           contacts: {
             phone: "09355698649",
