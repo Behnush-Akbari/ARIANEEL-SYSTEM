@@ -357,7 +357,7 @@ export const TRANSLATIONS: Record<Lang, TranslationBundle> = {
           specialty: "CPO بخش تکنولوژی و مارکتینگ",
           bio: "راهبری استراتژی محصول در بخش تکنولوژی، برنامه‌ریزی و کنترل پروژه و توسعه کسب‌وکار.",
           avatar: "/images/team-behnush.jpg",
-          accent: "bronze",
+          accent: "cyan",
           contacts: {
             phone: "0910******",
             email: "eng.bhakbari@gmail.com",
@@ -372,7 +372,7 @@ export const TRANSLATIONS: Record<Lang, TranslationBundle> = {
           specialty: "مهندس معمار ارشد دپارتمان ساختمانی",
           bio: "طراحی معماری معاصر، مدل‌سازی اطلاعات ساختمان (BIM) و نظارت تخصصی بر پروژه‌های ساختمانی.",
           avatar: "/images/team-architect.svg",
-          accent: "cyan",
+          accent: "bronze",
           contacts: {
             phone: "0915******",
             telegram: "*********",
@@ -675,7 +675,7 @@ export const TRANSLATIONS: Record<Lang, TranslationBundle> = {
           specialty: "CPO of Technology Dept & Marketing",
           bio: "Leading product strategy in the technology department, project planning, and strategic growth.",
           avatar: "/images/team-behnush.jpg",
-          accent: "bronze",
+          accent: "cyan",
           contacts: {
             phone: "0910******",
             email: "eng.bhakbari@gmail.com",
@@ -690,7 +690,7 @@ export const TRANSLATIONS: Record<Lang, TranslationBundle> = {
           specialty: "Senior Architect — Construction Dept",
           bio: "Contemporary architectural design, BIM modeling, and specialized supervision of building projects.",
           avatar: "/images/team-architect.svg",
-          accent: "cyan",
+          accent: "bronze",
           contacts: {
             phone: "0915******",
             telegram: "*********",
@@ -993,7 +993,7 @@ export const TRANSLATIONS: Record<Lang, TranslationBundle> = {
           specialty: "CPO Technologie-Abteilung & Marketing",
           bio: "Produktstrategie im Technologiebereich, Projektplanung und Business Development.",
           avatar: "/images/team-behnush.jpg",
-          accent: "bronze",
+          accent: "cyan",
           contacts: {
             phone: "0910******",
             email: "eng.bhakbari@gmail.com",
@@ -1008,7 +1008,7 @@ export const TRANSLATIONS: Record<Lang, TranslationBundle> = {
           specialty: "Leitende Architektin — Bauabteilung",
           bio: "Zeitgenössische Architekturplanung, BIM-Modellierung und fachliche Bauüberwachung.",
           avatar: "/images/team-architect.svg",
-          accent: "cyan",
+          accent: "bronze",
           contacts: {
             phone: "0915******",
             telegram: "*********",
