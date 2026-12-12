@@ -177,7 +177,7 @@ export const TRANSLATIONS: Record<Lang, TranslationBundle> = {
     nav: {
       home: "خانه",
       blog: "وبلاگ",
-      services: "خدمات",
+      services: "پروژه‌ها",
       team: "تیم ما",
       careers: "همکاری",
       contact: "تماس با ما",
@@ -188,7 +188,7 @@ export const TRANSLATIONS: Record<Lang, TranslationBundle> = {
       titlePrefix: "گروه توسعه",
       titleHighlight: "آریانیل",
       subtitle: "ارائه خدمات تخصصی مهندسی، معماری و تحول دیجیتال در مشهد",
-      primaryCta: "مشاهده خدمات",
+      primaryCta: "مشاهده پروژه‌ها",
       secondaryCta: "ارتباط با ما",
     },
     blog: {
@@ -237,8 +237,8 @@ export const TRANSLATIONS: Record<Lang, TranslationBundle> = {
       ],
     },
     services: {
-      badge: "خدمات تخصصی",
-      heading: "حوزه‌های فعالیت گروه توسعه آریانیل",
+      badge: "پروژه‌ها",
+      heading: "حوزه‌های پروژه گروه توسعه آریانیل",
       subheading:
         "برای مشاهده جزئیات و ثبت درخواست در هر بخش، روی کارت مورد نظر کلیک کنید.",
       cta: "ثبت درخواست",
@@ -356,7 +356,7 @@ export const TRANSLATIONS: Record<Lang, TranslationBundle> = {
           role: "CPO | مدیر ارشد محصول",
           specialty: "CPO بخش تکنولوژی و مارکتینگ",
           bio: "راهبری استراتژی محصول در بخش تکنولوژی، برنامه‌ریزی و کنترل پروژه و توسعه کسب‌وکار.",
-          avatar: "/images/team-marketing.svg",
+          avatar: "/images/team-behnush.jpg",
           accent: "bronze",
           contacts: {
             phone: "0910******",
@@ -426,7 +426,7 @@ export const TRANSLATIONS: Record<Lang, TranslationBundle> = {
       emailLabel: "ایمیل",
       addressLabel: "آدرس",
       addressValue: "مشهد",
-      formTitle: "فرم درخواست آزاد",
+      formTitle: "فرم پیشنهاد پروژه",
       formSubtitle:
         "دسته‌بندی پروژه و نوع درخواست را انتخاب کنید تا به کارشناس مربوطه ارجاع شود.",
       copyright: "© ۱۴۰۵ گروه توسعه آریانیل. تمامی حقوق محفوظ است.",
@@ -492,7 +492,7 @@ export const TRANSLATIONS: Record<Lang, TranslationBundle> = {
     nav: {
       home: "Home",
       blog: "Insights",
-      services: "Services",
+      services: "Projects",
       team: "Team",
       careers: "Careers",
       contact: "Contact",
@@ -504,7 +504,7 @@ export const TRANSLATIONS: Record<Lang, TranslationBundle> = {
       titleHighlight: "Development Group",
       subtitle:
         "Specialized Architectural Engineering, MEP Systems, Web Development & Business Growth Consulting in Mashhad",
-      primaryCta: "Explore Services",
+      primaryCta: "Explore Projects",
       secondaryCta: "Contact Us",
     },
     blog: {
@@ -555,8 +555,8 @@ export const TRANSLATIONS: Record<Lang, TranslationBundle> = {
       ],
     },
     services: {
-      badge: "Core Services",
-      heading: "Arianeel Multidisciplinary Solutions",
+      badge: "Projects",
+      heading: "Arianeel Project Divisions",
       subheading:
         "Click any service card to view full deliverables and submit a direct inquiry.",
       cta: "Request Service",
@@ -674,7 +674,7 @@ export const TRANSLATIONS: Record<Lang, TranslationBundle> = {
           role: "CPO | Chief Product Officer",
           specialty: "CPO of Technology Dept & Marketing",
           bio: "Leading product strategy in the technology department, project planning, and strategic growth.",
-          avatar: "/images/team-marketing.svg",
+          avatar: "/images/team-behnush.jpg",
           accent: "bronze",
           contacts: {
             phone: "0910******",
@@ -744,7 +744,7 @@ export const TRANSLATIONS: Record<Lang, TranslationBundle> = {
       emailLabel: "Email",
       addressLabel: "Location",
       addressValue: "Mashhad, Iran",
-      formTitle: "Open Request Form",
+      formTitle: "Project Proposal Form",
       formSubtitle:
         "Select your project category and requester type to route your inquiry immediately.",
       copyright: "© 2026 Arianeel Development Group. All rights reserved.",
@@ -810,7 +810,7 @@ export const TRANSLATIONS: Record<Lang, TranslationBundle> = {
     nav: {
       home: "Startseite",
       blog: "Magazin",
-      services: "Leistungen",
+      services: "Projekte",
       team: "Team",
       careers: "Karriere",
       contact: "Kontakt",
@@ -822,7 +822,7 @@ export const TRANSLATIONS: Record<Lang, TranslationBundle> = {
       titleHighlight: "Entwicklungsgruppe",
       subtitle:
         "Spezialisierte Dienstleistungen in Architektur, Gebäudetechnik (HLK), Webentwicklung und Unternehmensentwicklung",
-      primaryCta: "Leistungen entdecken",
+      primaryCta: "Projekte entdecken",
       secondaryCta: "Kontakt aufnehmen",
     },
     blog: {
@@ -873,8 +873,8 @@ export const TRANSLATIONS: Record<Lang, TranslationBundle> = {
       ],
     },
     services: {
-      badge: "Fachbereiche",
-      heading: "Integrierte Lösungen von Arianeel",
+      badge: "Projekte",
+      heading: "Projektbereiche von Arianeel",
       subheading:
         "Klicken Sie auf eine Karte, um Details anzusehen und direkt eine Anfrage zu senden.",
       cta: "Anfrage senden",
@@ -992,7 +992,7 @@ export const TRANSLATIONS: Record<Lang, TranslationBundle> = {
           role: "CPO | Chief Product Officer",
           specialty: "CPO Technologie-Abteilung & Marketing",
           bio: "Produktstrategie im Technologiebereich, Projektplanung und Business Development.",
-          avatar: "/images/team-marketing.svg",
+          avatar: "/images/team-behnush.jpg",
           accent: "bronze",
           contacts: {
             phone: "0910******",
@@ -1062,7 +1062,7 @@ export const TRANSLATIONS: Record<Lang, TranslationBundle> = {
       emailLabel: "E-Mail",
       addressLabel: "Standort",
       addressValue: "Maschhad, Iran",
-      formTitle: "Freies Anfrageformular",
+      formTitle: "Projektvorschlagsformular",
       formSubtitle:
         "Wählen Sie Projektkategorie und Anfragetyp für eine direkte Weiterleitung.",
       copyright: "© 2026 Arianeel Entwicklungsgruppe. Alle Rechte vorbehalten.",

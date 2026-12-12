@@ -15,16 +15,20 @@ export async function GET(req: Request) {
   const slot = Math.floor(now / TWO_HOURS_MS);
   const nextUpdateAt = (slot + 1) * TWO_HOURS_MS;
 
-  const posts = [
-    pool[slot % pool.length],
-    pool[(slot + 1) % pool.length],
-    pool[(slot + 2) % pool.length],
+  const currentIndices = [
+    slot % pool.length,
+    (slot + 1) % pool.length,
+    (slot + 2) % pool.length,
   ];
+
+  const posts = currentIndices.map((idx) => pool[idx]);
+  const archive = pool.filter((_, idx) => !currentIndices.includes(idx));
 
   return NextResponse.json({
     ok: true,
     slot,
     nextUpdateAt,
     posts,
+    archive,
   });
 }

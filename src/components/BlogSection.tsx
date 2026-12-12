@@ -1,9 +1,23 @@
 "use client";
 
 import React, { useEffect, useState, useCallback } from "react";
-import { Calendar, Clock, ArrowLeft, ArrowRight, X } from "lucide-react";
+import {
+  Calendar,
+  Clock,
+  ArrowLeft,
+  ArrowRight,
+  X,
+  Archive,
+  ChevronDown,
+} from "lucide-react";
 import { useApp } from "@/context/AppContext";
 import { TRANSLATIONS, LocalizedBlogPost } from "@/data/translations";
+
+const ARCHIVE_LABELS: Record<string, { title: string; count: string }> = {
+  fa: { title: "آرشیو مقالات قبلی", count: "مقاله" },
+  en: { title: "Previous Articles Archive", count: "articles" },
+  de: { title: "Archiv früherer Artikel", count: "Artikel" },
+};
 
 export default function BlogSection() {
   const { lang } = useApp();
@@ -11,6 +25,8 @@ export default function BlogSection() {
   const isRtl = lang === "fa";
 
   const [posts, setPosts] = useState<LocalizedBlogPost[]>(t.blog.posts);
+  const [archive, setArchive] = useState<LocalizedBlogPost[]>([]);
+  const [archiveOpen, setArchiveOpen] = useState(false);
   const [activePost, setActivePost] = useState<LocalizedBlogPost | null>(null);
 
   const fetchLatestBlog = useCallback(async () => {
@@ -19,6 +35,9 @@ export default function BlogSection() {
       const data = await res.json();
       if (data.ok && Array.isArray(data.posts)) {
         setPosts(data.posts);
+        if (Array.isArray(data.archive)) {
+          setArchive(data.archive);
+        }
       }
     } catch {
       setPosts(t.blog.posts);
@@ -52,7 +71,7 @@ export default function BlogSection() {
           </p>
         </div>
 
-        {/* Blog Grid */}
+        {/* Current Blog Grid */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {posts.map((post) => (
             <article
@@ -106,6 +125,62 @@ export default function BlogSection() {
             </article>
           ))}
         </div>
+
+        {/* Collapsible Previous Articles Archive Drawer */}
+        {archive.length > 0 && (
+          <div className="rounded-3xl bg-[#111827]/60 border border-white/10 overflow-hidden">
+            <button
+              type="button"
+              onClick={() => setArchiveOpen((prev) => !prev)}
+              className="w-full px-6 py-4 flex items-center justify-between text-sm font-bold text-slate-200 hover:text-[#e2c785] transition-colors cursor-pointer"
+            >
+              <span className="flex items-center gap-2.5">
+                <Archive className="w-4 h-4 text-[#c5a059]" />
+                <span>{ARCHIVE_LABELS[lang].title}</span>
+                <span className="px-2.5 py-0.5 rounded-full text-[11px] bg-white/[0.06] text-slate-400 font-medium">
+                  {archive.length} {ARCHIVE_LABELS[lang].count}
+                </span>
+              </span>
+              <ChevronDown
+                className={`w-4 h-4 transition-transform duration-300 ${
+                  archiveOpen ? "rotate-180 text-[#e2c785]" : ""
+                }`}
+              />
+            </button>
+
+            {archiveOpen && (
+              <div className="px-6 pb-6 pt-2 border-t border-white/10 grid grid-cols-1 md:grid-cols-3 gap-4">
+                {archive.map((post) => (
+                  <article
+                    key={post.id}
+                    onClick={() => setActivePost(post)}
+                    className="group rounded-2xl p-4 bg-white/[0.03] border border-white/10 hover:border-[#c5a059]/50 transition-all cursor-pointer flex flex-col justify-between gap-3"
+                  >
+                    <div className="flex items-center gap-3">
+                      <img
+                        src={post.image}
+                        alt={post.title}
+                        className="w-16 h-16 rounded-xl object-cover shrink-0 bg-slate-950"
+                      />
+                      <div className="min-w-0">
+                        <span className="block text-[10px] text-[#e2c785] font-medium mb-1">
+                          {post.category}
+                        </span>
+                        <h4 className="text-xs font-bold text-white group-hover:text-[#e2c785] transition-colors line-clamp-2 leading-snug">
+                          {post.title}
+                        </h4>
+                      </div>
+                    </div>
+                    <div className="flex items-center justify-between text-[10px] text-slate-400 pt-2 border-t border-white/[0.06]">
+                      <span>{post.readTime}</span>
+                      <span className="text-cyan-400">{t.blog.readMore}</span>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            )}
+          </div>
+        )}
       </div>
 
       {/* Article Reader Modal */}
