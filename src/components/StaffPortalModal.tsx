@@ -49,7 +49,7 @@ const STAFF_ACCOUNTS: StaffAccount[] = [
   { username: "3342", password: "4488", fullName: "محمد طهان", role: "CEO | مدیر عامل" },
   { username: "3352", password: "7755", fullName: "افسانه طهان", role: "مهندس معمار" },
   { username: "3322", password: "5566", fullName: "بهنوش اکبری", role: "CPO | مدیر ارشد محصول" },
-  { username: "5578", password: "7451", fullName: "احمد ابولزاده", role: "مهندس ناظر (QC)" },
+  { username: "5578", password: "7451", fullName: "احمد ابوالزاده", role: "QC | مهندس ناظر ارشد" },
 ];
 
 export default function StaffPortalModal({

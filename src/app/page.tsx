@@ -7,7 +7,6 @@ import HeroBlogSection from "@/components/HeroBlogSection";
 import BlogSection from "@/components/BlogSection";
 import ServicesSection from "@/components/ServicesSection";
 import TeamSection from "@/components/TeamSection";
-import CareersSection from "@/components/CareersSection";
 import ContactHubSection from "@/components/ContactHubSection";
 import { useApp } from "@/context/AppContext";
 import { TRANSLATIONS } from "@/data/translations";
@@ -37,7 +36,6 @@ export default function HomePage() {
     { id: "blog", label: t.nav.blog },
     { id: "services", label: t.nav.services },
     { id: "team", label: t.nav.team },
-    { id: "careers", label: t.nav.careers },
     { id: "contact", label: t.nav.contact },
   ];
 
@@ -52,7 +50,7 @@ export default function HomePage() {
     const container = containerRef.current;
     if (!container) return;
 
-    const sections = ["hero", "blog", "services", "team", "careers", "contact"]
+    const sections = ["hero", "blog", "services", "team", "contact"]
       .map((id) => document.getElementById(id))
       .filter(Boolean) as HTMLElement[];
 
@@ -137,11 +135,6 @@ export default function HomePage() {
         <div className="snap-section">
           <SectionReveal>
             <TeamSection />
-          </SectionReveal>
-        </div>
-        <div className="snap-section">
-          <SectionReveal>
-            <CareersSection />
           </SectionReveal>
         </div>
         <div className="snap-section">

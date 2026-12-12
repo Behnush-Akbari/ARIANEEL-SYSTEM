@@ -1,9 +1,10 @@
 "use client";
 
 import React, { useState } from "react";
-import { Phone, Menu, X, Lock, Sun, Moon } from "lucide-react";
+import { Phone, Menu, X, Lock, Sun, Moon, Briefcase } from "lucide-react";
 import BrandLogo from "@/components/BrandLogo";
 import StaffPortalModal from "@/components/StaffPortalModal";
+import CareersModal from "@/components/CareersModal";
 import { Lang, useApp } from "@/context/AppContext";
 import { TRANSLATIONS } from "@/data/translations";
 
@@ -20,6 +21,7 @@ const LANGS: { code: Lang; label: string }[] = [
 export default function Navbar({ onNavigate }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [staffOpen, setStaffOpen] = useState(false);
+  const [careersOpen, setCareersOpen] = useState(false);
   const { lang, setLang, theme, toggleTheme } = useApp();
   const t = TRANSLATIONS[lang];
 
@@ -28,7 +30,6 @@ export default function Navbar({ onNavigate }: NavbarProps) {
     { id: "blog", label: t.nav.blog },
     { id: "services", label: t.nav.services },
     { id: "team", label: t.nav.team },
-    { id: "careers", label: t.nav.careers },
     { id: "contact", label: t.nav.contact },
   ];
 
@@ -104,6 +105,15 @@ export default function Navbar({ onNavigate }: NavbarProps) {
               ) : (
                 <Moon className="w-4 h-4" />
               )}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setCareersOpen(true)}
+              className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white/[0.05] border border-white/15 text-slate-200 text-xs font-medium hover:border-cyan-400/60 hover:text-cyan-300 transition-all cursor-pointer"
+            >
+              <Briefcase className="w-3.5 h-3.5" />
+              <span>{t.nav.careers}</span>
             </button>
 
             <button
@@ -190,6 +200,18 @@ export default function Navbar({ onNavigate }: NavbarProps) {
               type="button"
               onClick={() => {
                 setMobileOpen(false);
+                setCareersOpen(true);
+              }}
+              className="w-full px-4 py-3 rounded-xl text-sm font-medium text-cyan-300 bg-cyan-500/10 border border-cyan-500/30 transition-colors cursor-pointer flex items-center gap-2"
+            >
+              <Briefcase className="w-4 h-4" />
+              <span>{t.nav.careers}</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                setMobileOpen(false);
                 setStaffOpen(true);
               }}
               className="w-full px-4 py-3 rounded-xl text-sm font-medium text-[#e2c785] bg-[#c5a059]/10 border border-[#c5a059]/30 transition-colors cursor-pointer flex items-center gap-2"
@@ -201,6 +223,7 @@ export default function Navbar({ onNavigate }: NavbarProps) {
         )}
       </header>
 
+      <CareersModal open={careersOpen} onClose={() => setCareersOpen(false)} />
       <StaffPortalModal open={staffOpen} onClose={() => setStaffOpen(false)} />
     </>
   );
